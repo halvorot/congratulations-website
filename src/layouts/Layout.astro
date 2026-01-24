@@ -1,0 +1,40 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  primaryColor?: string;
+  secondaryColor?: string;
+}
+
+const { title, primaryColor = '#FF6B9D', secondaryColor = '#C44569' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="no">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Bursdagsgratulasjon!" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+    <style define:vars={{ primaryColor, secondaryColor }}>
+      body {
+        background: linear-gradient(
+          135deg,
+          var(--primaryColor) 0%,
+          var(--secondaryColor) 100%
+        );
+      }
+    </style>
+  </head>
+  <body class="min-h-screen font-body text-white overflow-x-hidden">
+    <slot />
+  </body>
+</html>

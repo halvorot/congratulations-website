@@ -1,0 +1,36 @@
+---
+import Layout from '../layouts/Layout.astro';
+import BirthdayCard from '../components/BirthdayCard.astro';
+import Confetti from '../components/Confetti';
+import FloatingElements from '../components/FloatingElements';
+import BirthdayJingle from '../components/BirthdayJingle';
+import friends from '../data/friends.json';
+import type { Friend } from '../types';
+
+export function getStaticPaths() {
+  return (friends as Friend[]).map((friend) => ({
+    params: { friend: friend.id },
+    props: { friend },
+  }));
+}
+
+interface Props {
+  friend: Friend;
+}
+
+const { friend } = Astro.props;
+---
+
+<Layout
+  title={`Gratulerer med dagen, ${friend.name}!`}
+  primaryColor={friend.theme.primary}
+  secondaryColor={friend.theme.secondary}
+>
+  <FloatingElements client:load />
+  <Confetti client:load primaryColor={friend.theme.primary} />
+  <BirthdayJingle client:load />
+
+  <main class="min-h-screen flex items-center justify-center p-4 relative z-10">
+    <BirthdayCard friend={friend} />
+  </main>
+</Layout>

@@ -1,0 +1,13 @@
+[
+  {
+    "id": "andreas",
+    "name": "Andreas",
+    "birthday": "02-07",
+    "message": "Gratulerer med dagen, Boyo!",
+    "image": "/images/friends/andreas.png",
+    "theme": {
+      "primary": "#6B9DFF",
+      "secondary": "#4569C4"
+    }
+  }
+]

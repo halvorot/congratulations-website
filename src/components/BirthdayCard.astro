@@ -1,0 +1,60 @@
+---
+import type { Friend } from '../types';
+import Countdown from './Countdown';
+
+interface Props {
+  friend: Friend;
+}
+
+const { friend } = Astro.props;
+---
+
+<div
+  class="bg-white/20 backdrop-blur-lg rounded-3xl p-8 md:p-12 max-w-lg w-full shadow-2xl border border-white/30 animate-float"
+>
+  <div class="text-center space-y-6">
+    <!-- Birthday hat emoji -->
+    <div class="text-6xl animate-bounce-slow">🎂</div>
+
+    <!-- Name -->
+    <h1 class="font-display text-4xl md:text-5xl font-bold text-white drop-shadow-lg">
+      Gratulerer med dagen,
+      <span class="block mt-2 text-5xl md:text-6xl animate-wiggle inline-block">
+        {friend.name}!
+      </span>
+    </h1>
+
+    <!-- Image -->
+    <div class="relative mx-auto w-48 h-48 md:w-56 md:h-56">
+      <div
+        class="absolute inset-0 rounded-full bg-gradient-to-br from-white/40 to-white/10 animate-pulse-slow"
+      >
+      </div>
+      <img
+        src={friend.image}
+        alt={`Feiringsbilde for ${friend.name}`}
+        class="w-full h-full object-cover rounded-full border-4 border-white/50 shadow-xl relative z-10"
+        onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎁</text></svg>'"
+      />
+    </div>
+
+    <!-- Message -->
+    <p class="text-lg md:text-xl text-white/90 font-body leading-relaxed px-2">
+      {friend.message}
+    </p>
+
+    <!-- Countdown -->
+    <div class="pt-4">
+      <Countdown client:load birthday={friend.birthday} />
+    </div>
+
+    <!-- Decorative emojis -->
+    <div class="flex justify-center gap-4 text-3xl pt-2">
+      <span class="animate-bounce" style="animation-delay: 0s;">🎈</span>
+      <span class="animate-bounce" style="animation-delay: 0.1s;">🎉</span>
+      <span class="animate-bounce" style="animation-delay: 0.2s;">🎊</span>
+      <span class="animate-bounce" style="animation-delay: 0.3s;">🎁</span>
+      <span class="animate-bounce" style="animation-delay: 0.4s;">🎈</span>
+    </div>
+  </div>
+</div>

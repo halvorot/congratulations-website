@@ -1,0 +1,9 @@
+---
+import friends from '../data/friends.json';
+import { getNextBirthday } from '../lib/birthday';
+import type { Friend } from '../types';
+
+const nextFriend = getNextBirthday(friends as Friend[]);
+
+return Astro.redirect(`/${nextFriend.id}`);
+---
